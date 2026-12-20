@@ -1,0 +1,1414 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Build and simulate control systems in the browser and Python.">
+      
+      
+      
+        <link rel="canonical" href="https://noxiouz.github.io/rt-sym-docs/browser-observer/">
+      
+      
+        <link rel="prev" href="../graphical-editor/">
+      
+      
+        <link rel="next" href="../experiments/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/rt-sym.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Browser observer - rt-sym</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#browser-observer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="rt-sym" class="md-header__button md-logo" aria-label="rt-sym" data-md-component="logo">
+      
+  <img src="../assets/rt-sym.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            rt-sym
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Browser observer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="rt-sym" class="md-nav__button md-logo" aria-label="rt-sym" data-md-component="logo">
+      
+  <img src="../assets/rt-sym.svg" alt="logo">
+
+    </a>
+    rt-sym
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modeling
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modeling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graphical-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphical editor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser observer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser observer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#view-a-mimic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View a Mimic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native-host-feed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native host feed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Native host feed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#host-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify-in-a-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify in a browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-the-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read the journal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hydraulics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pump and tank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pumping-station/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pumping station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-reservoir-station/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Three reservoirs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pump-drive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pump drive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dc-motor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DC motor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilot experiment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programming
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Programming
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Export
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../standalone-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wasm-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebAssembly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../large-model-performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#view-a-mimic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View a Mimic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native-host-feed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native host feed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Native host feed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#host-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Host control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify-in-a-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify in a browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-the-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read the journal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="browser-observer">Browser observer<a class="headerlink" href="#browser-observer" title="Permanent link">&para;</a></h1>
+<p>Use the browser observer to follow a simulation, plot signals and replay recorded samples. The editor or Python script that started the run keeps control. Each observer can explore the history independently.</p>
+<p>Connect to a running simulation server over TCP. Open <code>/observer</code> at the HTTP address the server prints. The default local URL is <code>http://127.0.0.1:8080/observer</code>. The page, its assets and the simulation API share that origin.</p>
+<p><strong>From Python.</strong> Start a run and call <code>run.observer()</code>. In the browser, enter the handle’s <code>run_id</code> in <strong>Run ID</strong> and its <code>credential</code> in <strong>Observer credential</strong>, then choose <strong>Connect</strong>. Use the read-only credential for this handoff. The page sends it only in the Authorization header and clears the input after connecting. Reconnect after a page reload.</p>
+<p><strong>From the editor.</strong> For a run you started in the editor, choose <strong>Tools → Open read-only observer</strong>. The editor passes only the read-only credential through the same-origin connection. A new tab connects once to the active run and keeps its own Playback cursor. If you open a branch in the editor, the tab stays on the original run.</p>
+<p>If the editor handoff fails, use the connection form to attach manually. After connecting, the form closes. Use <strong>Connected</strong> to replace the run. On phones, look for the plug icon. On narrow screens, the active view name opens the menu for switching workspaces.</p>
+<p>Select the run number to open <strong>Run details</strong>. Check the current model time, server pace, trace generation and solver. For adaptive runs, you can also see the last accepted step size and the number of rejected steps. The plot uses the recorded time of each point.</p>
+<p>To choose a solver when creating a run in Python, pass <code>solver="rk4"</code> for Runge–Kutta 4 or <code>solver="dopri5"</code> for adaptive Dormand–Prince 5(4).</p>
+<p><strong>Server pace</strong> in <strong>Run details</strong> shows the confirmed setting. Only the controller can change the <a href="../graphical-editor/#set-the-live-simulation-speed">live simulation speed</a>. In <strong>History</strong>, <strong>Playback speed</strong> changes only your local cursor.</p>
+<ul>
+<li><strong>Max</strong> runs as fast as the server can compute.</li>
+<li><strong>×2.5 target</strong> aims to advance 2.5 model seconds per second of wall time.</li>
+<li><strong>500 ms/step · 2 steps/s target</strong> sets one interval per accepted step, even when steps cover different amounts of model time.</li>
+</ul>
+<p>Solver cost and scheduling can slow execution. During <strong>Final pacing wait</strong>, you can read the last accepted sample while the server still reports the batch as running. See the <a href="../http-api/#pace-live-simulation">live speed API</a>.</p>
+<p>In <strong>Trace</strong>, open <strong>Signals</strong> and filter by name. For the pilot, select <code>reference / y</code> and <code>plant / q</code>. Press Escape to close the tool and see both curves.</p>
+<p>Open <strong>Values</strong> to inspect a sample. In <strong>Live</strong>, the table separates current values from the last accepted sample loaded by the observer. Editing a parameter while paused can change the live reading and leave that sample intact. The continuous state table lists states by exact block path and name, including states without output signals.</p>
+<p>Open <strong>History</strong> to inspect the same recorded moment in Trace, Mimic, Operator panel and Event journal. The exact time and zero-based index identify the selected frame. The current server mode and time remain visible separately.</p>
+<ul>
+<li>Enter model seconds and choose <strong>Seek</strong>, or drag the scrubber. With the scrubber focused, use the arrow keys to move one accepted sample at a time. Home and End jump to the recorded endpoints.</li>
+<li><strong>Play</strong> advances through recorded model time at ×0.1, ×1 or ×10. It pauses at the end that was available when playback began.</li>
+<li><strong>Go Live</strong> follows the server again. A successful Restart clears playback and returns to Live.</li>
+</ul>
+<p>The selected frame can appear before the chart retrieves its earlier pages. Changing the plotted signals keeps the selected position. Clear all signals to inspect just the timeline. In Playback, the state table uses recorded states when the run was created with <code>record_states=True</code> and identifies states that were unavailable at the selected frame. Each observer has its own cursor.</p>
+<p>To observe a checkpoint branch, connect with the new branch's run ID and observer credential. <strong>History</strong> shows its source run, saved time and label. <strong>Beginning</strong> goes to the branch's accepted index zero at the saved time. An observer attached to the source keeps its original run. <a href="../graphical-editor/#save-and-branch-from-an-accepted-boundary">Checkpoint workflow</a></p>
+<p>Pause and continue from Python to stop and extend the trace. A restart begins a new generation at time zero. The browser replaces the previous plot and keeps the same signal selection. The observer page uses read requests throughout. If a response times out, the page keeps the last displayed values and retries from its accepted sample cursor.</p>
+<p>In <strong>Run details</strong>, expand <strong>Frozen blocks</strong> to see which block instances the controller has put on hold. The plot keeps showing accepted samples. The editor or Python script still controls the run.</p>
+<p>Expand <strong>Disabled placements</strong> to see which blocks the draft sets to zero or bypasses. The observer marks their internal signals and continuous states as inactive and displays the effective boundary outputs. The plot flags selected inactive signals, forced zeros and bypass outputs even when <strong>Values</strong> is closed. A Scope inside a disabled subsystem marks its connected channels as inactive.</p>
+<p>In <strong>Run details</strong>, expand <strong>Project variables</strong> to read the run's confirmed values and any qualified frozen or compile-fixed recipient. A paused controller edit can change live readings while the accepted sample remains unchanged.</p>
+<p>If the model has saved instruments, choose <strong>Operator panel</strong> to monitor their latest accepted measurements. The observer obtains the configuration once per attachment with the read-only credential and reads a single projected sample per update. It resumes loading the trace from its previous cursor when you choose <strong>Trace</strong>. The panel shows the sample's index, generation, recorded model time, and reading quality. It keeps a confirmed paused row through idle periods and labels retained readings <strong>Stale</strong> after a read fails. <a href="../graphical-editor/#build-an-operator-panel">Build an operator panel</a></p>
+<p>In Live, saved knobs and switches show read-only confirmed settings, including custom values set from Python and blockers for frozen or fixed parameters. In Playback, measurements show the selected frame and the setting cards prompt you to return to Live.</p>
+<h2 id="view-a-mimic">View a Mimic<a class="headerlink" href="#view-a-mimic" title="Permanent link">&para;</a></h2>
+<p>When the uploaded model contains an artboard, choose <strong>Mimic</strong> in the workspace selector. The saved scene opens centered in the available space. Use <strong>Fit</strong>, zoom or <strong>Pan</strong> to view its labels and process areas. On narrow screens these actions are under <strong>View</strong>. Playback and current run status remain available above it. Returning to <strong>Trace</strong> resumes chart loading at the existing cursor. An unavailable Mimic view reports invalid artwork while Trace remains available. <a href="../graphical-editor/#author-a-mimic-artboard">Author a Mimic artboard</a></p>
+<p>Bound equipment shows Live values from the confirmed observation. In Playback, the Mimic reads the selected frame. Open <strong>Readings</strong> to check the time and any presentation fallbacks. Continuous states are available in Playback when the controller enabled state recording. Unavailable or stale readings leave the equipment neutral and describe its status. <a href="../graphical-editor/#bind-process-equipment-and-readings">Bind process equipment and readings</a></p>
+<p>Click bound equipment to inspect its exact readings and accepted trend. At narrow widths, choose the item under <strong>Equipment</strong> and activate <strong>Inspect</strong>. The card uses this observer's local cursor and remains read-only. It stays open when you seek. Close it with <strong>Close</strong> or Escape to see the full drawing again. <a href="../graphical-editor/#inspect-equipment-cards">Equipment cards</a></p>
+<p>On a pump with diagnostics, expand <strong>Permissive checks</strong> under <strong>Current conditions</strong> for the readings and their exact source paths. Use <strong>Seek to stop</strong> under <strong>Last measured stop</strong> to inspect the falling edge of the running output. <strong>Seek to recorded transition</strong> on a check opens the corresponding retained interlock transition. These actions move only this observer's cursor. <a href="../graphical-editor/#explain-pump-conditions">Pump diagnostics</a></p>
+<p>Saved buttons and switches show their action, qualified owner, and confirmed setting in Live. The observer is read-only and has no receipt or retry action. In Playback the Live setting is hidden. Choose a placement beside <strong>Control</strong> and use <strong>Zoom to control</strong> to read its details on a narrow screen. <a href="../graphical-editor/#place-and-use-mimic-controls">Mimic controls</a>.</p>
+<p>Saved presentation rules can change a caption, color, visibility, or position. A rule uses its fallback when its source is unavailable. Open <strong>Readings</strong> and expand <strong>Presentation fallbacks</strong> to see the affected properties. The pulse on a pipe follows the confirmed model time and holds when the viewer or simulation pauses. <a href="../graphical-editor/#set-presentation-bindings-and-preview-a-rule">Set presentation bindings</a></p>
+<p>Custom symbols use the saved drawing and each placement's tint. Their color, visibility and position rules follow the current Live observation or accepted Playback frame. The Trace workspace remains available if the attached model has an invalid symbol scene. <a href="../graphical-editor/#import-a-custom-mimic-symbol">Custom Mimic symbols</a></p>
+<h2 id="native-host-feed">Native host feed<a class="headerlink" href="#native-host-feed" title="Permanent link">&para;</a></h2>
+<p>Open the companion's printed <strong>Native observer</strong> address and enter the separate session ID and view credential. The form clears the credential after use. Reopening or reloading the page requires entering it again. See <a href="../standalone-export/#observe-a-native-host">how to launch an observed C host</a>.</p>
+<p>Filter the signal list by its displayed name and select signals to plot. Each signal and continuous state uses its full qualified name. The Inspect retained sample slider moves among received snapshots and displays their actual capture index and time. Press End on the slider to follow the newest sample again. The first capture is index 0 at the boundary where the host attached.</p>
+<p>Up to 512 snapshots fit in the retained window, subject to a 1 MiB sample payload limit. Expand the unavailable capture indices above the plot to see missing or evicted ranges. Lines break at a missed capture and isolated readings appear as points. The latest received time and continuous state remain visible when the feed ends. <strong>Final boundary unconfirmed</strong> means the last snapshot on screen may precede the host's final accepted step. Use the host's local controls to continue or stop it.</p>
+<h3 id="host-control">Host control<a class="headerlink" href="#host-control" title="Permanent link">&para;</a></h3>
+<p>If the host was launched with <code>--allow-control</code>, the panel shows control connection health, the last confirmed mode, and browser authority separately. <strong>Local host</strong> means the application owns progression, including any local wait at a checkpoint. A stationary or ended plot leaves the last confirmed mode unchanged.</p>
+<p>Enter the separate control credential and choose <strong>Take control</strong> to request the single lease. The active tab renews its lease while connected. Choose <strong>Pause</strong>, then <strong>Step once</strong>. A failed step keeps the last accepted values. If an acknowledgement is missing, choose <strong>Retry request</strong> to ask for the same result. When authority is revoked or expires, the panel releases the controls and the plot stays available. Resume is a local host action. <a href="../standalone-export/#pause-and-step-an-opted-in-host">Launch, grant, and revoke example</a></p>
+<h2 id="verify-in-a-browser">Verify in a browser<a class="headerlink" href="#verify-in-a-browser" title="Permanent link">&para;</a></h2>
+<ol>
+<li>To verify a build from source, run <code>cargo run --locked --bin rt-sym-server -- --listen 127.0.0.1:0</code> from the repository root. Open <code>/observer</code> at the address the server prints.</li>
+<li>Use the <a href="../python-client/">Python client</a> to create a run and start a batch. Connect from the browser after model time advances.</li>
+<li>Tab through Run ID, Observer credential, and Connect. After connecting, open <strong>Signals</strong> and select two signals using Tab and Space. Press Escape and open <strong>History</strong>. Seek with the scrubber's arrow keys and compare the readings in <strong>Values</strong> with Python's <code>frame</code> at that index.</li>
+<li>Pause and continue from Python while inspecting a recorded position. Restart and check that the observer returns to Live in the new generation. Confirm a controller command sent using the observer credential receives HTTP 403.</li>
+<li>Repeat the observation at a narrow viewport and verify that the time, signals, plot and sample controls remain readable. Use <strong>Connected</strong> to replace the attachment. Check that the form clears the credential and the previous trace disappears.</li>
+<li>In the browser network log, inspect the <code>POST /samples/query</code> requests. A page with no selected outputs sends <code>"signals":[]</code>. Select an output after several pages have loaded and verify that the next query starts at index zero with its exact name. Change the selection again while a page is pending and compare accepted values at index zero and across a page boundary.</li>
+<li>Open <code>/observer?attach=editor</code> without an editor opener. Confirm the connection form is available after the failed handoff and connect manually.</li>
+</ol>
+<h2 id="read-the-journal">Read the journal<a class="headerlink" href="#read-the-journal" title="Permanent link">&para;</a></h2>
+<p>After connecting, choose <strong>Event journal</strong> to see committed settings, discrete controls, alarms, and batch failures. Choose <strong>Seek to event</strong> to inspect a record's accepted index. Playback shows retained events through that index and reads alarm states directly at the selected frame, even when the corresponding change has been evicted. Returning to <strong>Trace</strong> resumes sample reads. A fresh generation clears the previous journal, and a cursor gap indicates older records were evicted. <a href="../experiments/#read-the-event-and-alarm-journal">Experiment and alarm walkthrough</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../graphical-editor/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Graphical editor">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Graphical editor
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../experiments/" class="md-footer__link md-footer__link--next" aria-label="Next: Experiments">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Experiments
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
